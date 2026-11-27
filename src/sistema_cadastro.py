@@ -1,33 +1,35 @@
-"""Gerenciamento em memória das pessoas cadastradas."""
+"""Fachada do sistema; as operações são delegadas ao DAO do SQLite."""
 
+from dao.pessoa_dao import PessoaDAO
+from database.conexao import inicializar_banco
 from src.aluno import Aluno
 from src.pessoa import Pessoa
 
 
 class SistemaCadastro:
-    def __init__(self) -> None:
-        self.__pessoas: list[Pessoa] = []
+    def __init__(self, dao: PessoaDAO | None = None) -> None:
+        inicializar_banco()
+        self.__dao = dao or PessoaDAO()
 
-    def cadastrarPessoa(self, pessoa: Pessoa) -> None:
+    def cadastrarPessoa(self, pessoa: Pessoa) -> int:
         if not isinstance(pessoa, Pessoa):
             raise TypeError("O cadastro aceita somente objetos do tipo Pessoa.")
-        if isinstance(pessoa, Aluno) and self.buscarPorMatricula(pessoa.matricula):
-            raise ValueError("Já existe um aluno com essa matrícula.")
-        self.__pessoas.append(pessoa)
+        return self.__dao.inserir(pessoa)
 
     def Listar(self) -> list[Pessoa]:
-        """Devolve uma cópia para evitar alterações externas na coleção."""
-        return self.__pessoas.copy()
+        return self.__dao.listarTodos()
 
     def buscarPorNome(self, nome: str) -> list[Pessoa]:
-        consulta = nome.strip().casefold()
-        if not consulta:
-            return []
-        return [pessoa for pessoa in self.__pessoas if consulta in pessoa.nome.casefold()]
+        return self.__dao.buscarPorNome(nome)
+
+    def buscarPorId(self, pessoa_id: int) -> Pessoa | None:
+        return self.__dao.buscarPorId(pessoa_id)
 
     def buscarPorMatricula(self, matricula: str) -> Aluno | None:
-        consulta = matricula.strip().casefold()
-        for pessoa in self.__pessoas:
-            if isinstance(pessoa, Aluno) and pessoa.matricula.casefold() == consulta:
-                return pessoa
-        return None
+        return self.__dao.buscarPorMatricula(matricula)
+
+    def atualizarPessoa(self, pessoa_id: int, pessoa: Pessoa) -> bool:
+        return self.__dao.atualizar(pessoa_id, pessoa)
+
+    def removerPessoa(self, pessoa_id: int) -> bool:
+        return self.__dao.remover(pessoa_id)

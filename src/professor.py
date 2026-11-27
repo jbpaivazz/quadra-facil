@@ -4,8 +4,8 @@ from src.pessoa import Pessoa
 
 
 class Professor(Pessoa):
-    def __init__(self, nome: str, idade: int, altura: float, disciplina: str) -> None:
-        super().__init__(nome, idade, altura)
+    def __init__(self, nome: str, idade: int, altura: float, disciplina: str, *, id: int | None = None) -> None:
+        super().__init__(nome, idade, altura, id=id)
         self.disciplina = disciplina
 
     @property

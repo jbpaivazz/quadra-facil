@@ -4,8 +4,8 @@ from src.pessoa import Pessoa
 
 
 class Coordenador(Pessoa):
-    def __init__(self, nome: str, idade: int, altura: float, setor: str) -> None:
-        super().__init__(nome, idade, altura)
+    def __init__(self, nome: str, idade: int, altura: float, setor: str, *, id: int | None = None) -> None:
+        super().__init__(nome, idade, altura, id=id)
         self.setor = setor
 
     @property

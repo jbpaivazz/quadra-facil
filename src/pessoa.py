@@ -6,10 +6,15 @@ from abc import ABC, abstractmethod
 class Pessoa(ABC):
     """Superclasse com dados privados e apresentação polimórfica."""
 
-    def __init__(self, nome: str, idade: int, altura: float) -> None:
+    def __init__(self, nome: str, idade: int, altura: float, *, id: int | None = None) -> None:
+        self.__id = id
         self.nome = nome
         self.idade = idade
         self.altura = altura
+
+    @property
+    def id(self) -> int | None:
+        return self.__id
 
     @property
     def nome(self) -> str:
