@@ -24,6 +24,22 @@ Abra `index.html` no navegador para visualizar.
 - `index.html`: estrutura da página.
 - `src/styles.css`: estilos responsivos.
 - `src/app.js`: interação de filtros e formulário de reserva.
+- `src/pessoa.py`, `src/aluno.py`, `src/professor.py` e `src/coordenador.py`: modelo orientado a objetos em Python.
+- `src/sistema_cadastro.py`: coleção dinâmica, listagem e buscas.
+- `src/main.py`: menu interativo de terminal.
+- `main.py`: ponto de entrada do programa Python.
+
+## Cadastro de pessoas em Python
+
+O modelo usa `Pessoa` como classe abstrata, com atributos encapsulados, e as subclasses `Aluno`, `Professor` e `Coordenador`. Cada subclasse reutiliza o construtor da classe base com `super().__init__()` e sobrescreve `SeApresentar()`.
+
+Para executar o menu interativo a partir da pasta do projeto, use Python 3.10 ou superior:
+
+```bash
+python main.py
+```
+
+O cadastro fica em memória enquanto o programa está aberto. O menu permite cadastrar, listar e buscar pessoas por nome ou matrícula.
 
 ## Próximos passos
 
