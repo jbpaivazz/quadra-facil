@@ -43,12 +43,13 @@ python main.py
 
 O menu permite cadastrar, listar, buscar por nome ou matrícula, atualizar e remover por ID. O banco é criado automaticamente em `database/quadra_facil.sqlite3` conforme o esquema em `database/schema.sql`.
 
-## Próximos passos
+## Documentação da entrega final
 
-1. Definir tecnologia de backend e banco de dados.
-2. Implementar autenticação e perfis de usuário/administrador.
-3. Persistir quadras, disponibilidade e reservas.
-4. Validar regras de conflito no servidor.
+- [Diagrama UML das classes](docs/diagrama-classes.md)
+- [Roteiro da apresentação, demo e arguição](docs/roteiro-apresentacao.md)
+- [Slides da apresentação final](docs/apresentacao-final.pptx)
+
+O módulo SQLite persiste os cadastros de pessoas da atividade prática. O agendamento web de quadras continua como protótipo com dados demonstrativos. Próximos passos do produto incluem autenticação e persistência de quadras, horários e reservas.
 
 ## Requisitos do projeto
 
