@@ -2,5 +2,7 @@
 Thumbs.db
 .env
 .vscode/
+__pycache__/
+*.py[cod]
 database/*.sqlite3
 database/*.sqlite3-journal
